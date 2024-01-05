@@ -46,13 +46,13 @@
 
 ### 역할의 분리
 ```
-MVP 패턴의 경우 View, Presenter, Model의 역할이 분리되어야 합니다. 
+MVP 패턴의 경우 View, Presenter, Model의 역할이 분리되어야 합니다.
 
-현재 MagazineService에서는 Model과 Presenter의 역할이 혼합되어 있습니다. 
+현재 MagazineService에서는 Model의 역할과 Presenter의 역할이 혼합되어 있습니다. 
 
 MagazinService가 네트워크 호출을 직접 처리하고, 성공여부에 따라 View interface를 직접 호출하는 형태입니다. 
 
-Presenter의 역할이 애매하고 View, Model이 직접 상호작용하므로 MVP 패턴의 권장되지 않는 방법입니다. 
+MagazineService에서 View, Model이 직접 상호작용하므로 
 
 추가적으로 SOLID 원칙중 단일 책임의 원칙을 따르지 않고 있습니다.
 ```
@@ -155,3 +155,5 @@ class MagazineService(val magazineInterface: MagazineInterface) {
 
 }
 ```
+
+# MVP
