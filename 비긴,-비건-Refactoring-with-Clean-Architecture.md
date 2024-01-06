@@ -315,3 +315,67 @@ class MagazineService(val magazineInterface: MagazineInterface) {
 
 }
 ```
+
+# 🛠️ 비긴, 비건 Refactoring 
+
+## MVVM(Model-View-ViewModel) Pattern
+
+### MVVM 패턴 도입기
+```
+현재 "비긴, 비건"은 완벽하지는 않지만 어느정도 MVP 패턴을 따르고 있습니다.
+
+하지만 적지않은 기능으로 인해 프로젝트 내에서도 많은 클래스 및 파일들이 있습니다.
+
+더군다나 MVP 패턴 특성상 Presenter와 View가 1대1로 동작하기 때문에 View와 Presenter의 의존도가 강해지는 문제가 발생합니다.
+
+그래서 안드로이드 개발자 윤지님과 의논을 해서 MVVM 패턴을 도입하려고 합니다.
+
+현재 문제가 되고있는 View와 Model의 의존성을 아예 지워버리고, DataBinding을 사용하여 View와 ViewModel 의존성을 없애고자 합니다.
+```
+
+## 📌 AAC(Android Architecture Components) 사용하기
+
+### ViewBinding -> DataBinding
+```
+현재 "비긴, 비건"은 ViewBinding을 사용해서 코드를 작성하였습니다.
+
+리팩토링을 하게 될 경우 MVVM 패턴의 효율적인 구현을 위해 ViewBinding보다는 DataBinding이 더 적합하다고 생각했습니다.
+
+ViewBinding은 코드가 간결해지고, View와의 상호작용이 간단하고 안전합니다.
+
+하지만 좀 더 다양한 퍼포먼스를 내기에는 DataBinding이 적합하다고 판단했고, 양방향 데이터 바인딩을 지원한다는 측면에서 DataBinding을 적용하기로 했습니다.
+```
+
+### LiveData Observer
+```
+데이터 상태와 UI에 동기화가 중요하다고 늘 생각해왔습니다.
+
+예를 들어 식당정보를 가져오고 UI에 띄우기까지 많은 작업이 있습니다.
+
+LiveData를 사용한다면 Observer를 통해 이를 좀 더 단순화하고 효율적이게 구현할 수 있다고 생각했습니다.
+```
+
+### Using ViewModel
+```
+ViewModel을 통해 UI와 데이터 처리 로직 자체를 분리하려고 합니다.
+
+현재 UI 클래스에서는 UI처리 로직과 데이터처리 로직이 결합되어 있는 상태입니다.
+
+그로인해 코드의 가독성이 떨어지고 UI 클래스 내에서도 너무나 많은 책임을 가지고 있습니다.
+
+이는 단위 테스트가 힘들어지고, 이후 유지보수에도 많은 에러사항이 생길 수 있다고 판단했습니다.
+
+LiveData, Repository, ViewModel Factory등을 사용해 좀 더 의존성을 낮추고 단위 테스트가 용이한 코드를 만들고자 ViewModel을 도입하기로 했습니다.
+```
+
+### Fragment with Navigation
+```
+"비긴, 비건" 에서는 Fragment를 만들기 위해서 supportFragmentManager를 사용하고 있습니다.
+
+Fragment를 추가하고, 제거하고, 교체 하는등 좀 더 세밀하게 제어할 수 있다는 장점이 있습니다.
+
+하지만 "비건, 비건"에서는 Fragment 구현을 Navigation을 사용하여 세밀하게 제어하기 보다는 간편하고 좀 더 직관적인 Fragment를 만드는 것이 효율적이라고 판단했습니다.
+
+supportFragmentManager 사용할 경우에는 로직자체도 많이 복잡해지기에 Navigation을 적용하기로 했습니다.
+```
+
