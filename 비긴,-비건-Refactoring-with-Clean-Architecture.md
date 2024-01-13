@@ -320,7 +320,7 @@ class MagazineService(val magazineInterface: MagazineInterface) {
 
 ## 📌 MVVM(Model-View-ViewModel) Pattern
 
-### MVVM 패턴 도입기
+### MVVM 패턴 도입
 ```
 현재 "비긴, 비건"은 완벽하지는 않지만 어느정도 MVP 패턴을 따르고 있습니다.
 
@@ -379,15 +379,18 @@ Fragment를 추가하고, 제거하고, 교체 하는등 좀 더 세밀하게 �
 supportFragmentManager 사용할 경우에는 로직자체도 많이 복잡해지기에 Navigation을 적용하기로 했습니다.
 ```
 
-### Dependency Injection
+## 📌 의존성 주입하기(Dependency Injection)
+### Dagger-Hilt
 ```
 ```
 
-### Test code
+## 📌 모듈화(Modularization)
+### Multi-module projects
 ```
 ```
 
-### Modularization
+## 📌 Test Code
+### JUnit, Espresso
 ```
 ```
 
